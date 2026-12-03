@@ -83,13 +83,46 @@ const fotografias = [
         titulo: ":[)",
         elogio: "Mais uma de buque e sorrisão, porque eu amo seu sorriso de felicidade."
     },
-
-
-
-
-
-
-
+      {
+        imagem: "Fotos/17.jpeg",
+        titulo: "zzz",
+        elogio: "Meu nenémzinho tirando sonequinha, que coisinha mais linda, vontade de morder e beijar toda."
+    },
+      {
+        imagem: "Fotos/18.jpeg",
+        titulo: "Lala dôdá",
+        elogio: "Essa você está explodindo de beleza interna e externa, acho tão lindo o seu jeito com o Pedro maluco."
+    },
+      {
+        imagem: "Fotos/19.jpeg",
+        titulo: "Rainha Balé",
+        elogio: "Seus olhos, nossa roupa combinando, seu sorriso, tudo nessa foto me deixa fraquinho por você."
+    },
+  {
+        imagem: "Fotos/20.jpeg",
+        titulo: "Povzinho",
+        elogio: "Amo seus olhinhos brilhando nessa foto, acho a coisa mais fofa do mundo você querendo rir e não podendo porquê está de boca cheia."
+    },
+      {
+        imagem: "Fotos/21.jpeg",
+        titulo: "Surreal",
+        elogio: "Seu corpo está tão lindo nessa foto, seu corpo é perfeito, em todas as fases."
+    },
+      {
+        imagem: "Fotos/22.jpeg",
+        titulo: "Bocão",
+        elogio: "Amo sua maquiagem desse dia, confesso que sinto falta de te ver mais exótica."
+    },
+      {
+        imagem: "Fotos/23.jpeg",
+        titulo: "Mulherona pov",
+        elogio: "Esse dia você estava uma mulherona da porra, pqp, babo só de lembrar."
+    },
+      {
+        imagem: "Fotos/24.jpeg",
+        titulo: "Meu bem",
+        elogio: "Meu bem fica tão linda fazendo o bem."
+    },
 
 
 
