@@ -1,0 +1,390 @@
+
+/* ==============================
+   CONFIGURAÇÕES GERAIS
+============================== */
+
+:root {
+    --rosa: #ff4f81;
+    --rosa-claro: #fce8ef;
+    --rosa-medio: #e9b5c7;
+    --vinho: #75445b;
+    --papel: #fffaf5;
+    --texto: #604653;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8eaf0;
+    color: var(--texto);
+    font-family: Georgia, serif;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ==============================
+   ÁLBUM
+============================== */
+
+.album {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* ==============================
+   CAPA
+============================== */
+
+.capa {
+    min-height: 100vh;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    background:
+        radial-gradient(circle at 20% 20%, #ffffff 0%, transparent 35%),
+        linear-gradient(145deg, #fce8ef, #f5d4e0);
+
+    position: relative;
+}
+
+.subtitulo {
+    color: #a36b83;
+    letter-spacing: 4px;
+    font-size: 11px;
+    margin-bottom: 25px;
+}
+
+.capa h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    font-weight: normal;
+    font-style: italic;
+    color: var(--vinho);
+    max-width: 700px;
+}
+
+.capa p {
+    margin-top: 20px;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 350px;
+    color: #956c7e;
+}
+
+#comecar {
+    margin-top: 40px;
+    padding: 15px 35px;
+    border: 1px solid #d99ab1;
+    border-radius: 30px;
+    background: #fffaf5;
+    color: var(--vinho);
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+#comecar:hover {
+    background: var(--rosa);
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* ==============================
+   GALERIA
+============================== */
+
+.galeria {
+    padding: 100px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.introducao {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.introducao span {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #b27b91;
+}
+
+.introducao h2 {
+    margin-top: 18px;
+    font-size: clamp(28px, 5vw, 45px);
+    font-weight: normal;
+    font-style: italic;
+    color: var(--vinho);
+}
+
+/* ==============================
+   FOTOGRAFIAS
+============================== */
+
+.fotos {
+    display: flex;
+    flex-direction: column;
+    gap: 75px;
+}
+
+.foto-item {
+    width: min(100%, 650px);
+    margin: auto;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+}
+
+.foto-item:nth-child(even) {
+    width: min(85%, 450px);
+    margin-left: auto;
+    margin-right: 4%;
+}
+
+.foto-item:nth-child(odd) {
+    margin-left: 4%;
+    margin-right: auto;
+}
+
+.foto-item:hover {
+    transform: translateY(-7px) rotate(0deg);
+}
+
+.moldura {
+    padding: 14px 14px 35px;
+    background: var(--papel);
+    box-shadow: 0 10px 30px #8b526322;
+    transform: rotate(-1.5deg);
+    transition: transform 0.4s;
+}
+
+.foto-item:nth-child(even) .moldura {
+    transform: rotate(2deg);
+}
+
+.foto-item:hover .moldura {
+    transform: rotate(0deg);
+}
+
+.moldura img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+}
+
+.legenda {
+    text-align: center;
+    padding: 18px 10px 0;
+}
+
+.legenda h3 {
+    font-size: 25px;
+    font-weight: normal;
+    font-style: italic;
+    color: var(--vinho);
+}
+
+.legenda p {
+    margin-top: 10px;
+    line-height: 1.8;
+    font-size: 15px;
+    color: #886575;
+}
+
+/* ==============================
+   DECORAÇÕES
+============================== */
+
+.decoracao {
+    position: absolute;
+    font-size: 25px;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.flor-1 {
+    top: 15%;
+    left: 8%;
+}
+
+.flor-2 {
+    bottom: 15%;
+    right: 8%;
+}
+
+/* ==============================
+   ANIMAÇÃO DE ENTRADA
+============================== */
+
+.foto-item {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+.foto-item.visivel {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+/* ==============================
+   MODAL DA FOTOGRAFIA
+============================== */
+
+.modal-foto {
+    position: fixed;
+    inset: 0;
+    background: #24151eeF;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.modal-foto.aberto {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-conteudo {
+    width: min(100%, 750px);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: var(--papel);
+    padding: 20px;
+    position: relative;
+    text-align: center;
+    border-radius: 4px;
+    animation: surgir 0.4s ease;
+}
+
+.modal-conteudo img {
+    width: 100%;
+    max-height: 55vh;
+    object-fit: contain;
+}
+
+.modal-conteudo h3 {
+    color: var(--vinho);
+    font-size: 27px;
+    font-style: italic;
+    font-weight: normal;
+    margin: 20px 0 10px;
+}
+
+.modal-conteudo p {
+    color: #886575;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: var(--vinho);
+    font-size: 30px;
+    z-index: 2;
+}
+
+@keyframes surgir {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==============================
+   FINAL
+============================== */
+
+.final {
+    padding: 120px 25px;
+    text-align: center;
+    background: linear-gradient(145deg, #f5d4e0, #fce8ef);
+}
+
+.final h2 {
+    max-width: 600px;
+    margin: auto;
+    font-size: clamp(28px, 5vw, 45px);
+    font-weight: normal;
+    font-style: italic;
+    color: var(--vinho);
+}
+
+.final p {
+    margin-top: 20px;
+    line-height: 1.8;
+    color: #956c7e;
+}
+
+.coracao {
+    display: block;
+    margin-top: 35px;
+    font-size: 55px;
+    color: var(--rosa);
+}
+
+.assinatura {
+    font-style: italic;
+    font-size: 18px;
+}
+
+/* ==============================
+   CELULARES
+============================== */
+
+@media (max-width: 600px) {
+
+    .galeria {
+        padding: 75px 18px;
+    }
+
+    .fotos {
+        gap: 55px;
+    }
+
+    .foto-item,
+    .foto-item:nth-child(even),
+    .foto-item:nth-child(odd) {
+        width: 95%;
+        margin: auto;
+    }
+
+    .moldura {
+        padding: 10px 10px 28px;
+    }
+
+    .legenda h3 {
+        font-size: 22px;
+    }
+
+}

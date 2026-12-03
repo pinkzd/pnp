@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Você, em cada detalhe ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="album">
+
+        <!-- CAPA -->
+         <img 
+    src="Apps/Detalhes/1.jpeg" 
+    alt="Teste da fotografia"
+    style="width: 250px;"
+>
+        <section class="capa">
+
+            <span class="subtitulo">
+                UM PEQUENO LEMBRETE
+            </span>
+
+            <h1>
+                Você, em cada detalhe.
+            </h1>
+
+            <p>
+                Um álbum de tudo aquilo que me faz
+                admirar você.
+            </p>
+
+            <button id="comecar">
+                Descubra ❤️
+            </button>
+
+        </section>
+
+        <!-- GALERIA -->
+        <section class="galeria" id="galeria">
+
+            <div class="introducao">
+                <span>PARA VOCÊ, LARA</span>
+
+                <h2>
+                    Coisas que eu amo em você.
+                </h2>
+            </div>
+
+            <div class="fotos" id="fotos">
+                <!-- Fotos e elogios serão inseridos pelo JavaScript -->
+            </div>
+
+        </section>
+
+        <!-- FINAL -->
+        <section class="final">
+
+            <h2>
+                E ainda existem mil coisas
+                que eu poderia escrever...
+            </h2>
+
+            <p>
+                Mas acho que nenhuma quantidade
+                de palavras seria suficiente.
+            </p>
+
+            <span class="coracao">♡</span>
+
+            <p class="assinatura">
+                Com amor, Arthur.
+            </p>
+
+        </section>
+
+        </main>
+
+    <!-- MODAL DAS FOTOGRAFIAS -->
+
+    <div class="modal-foto" id="modalFoto">
+
+        <div class="modal-conteudo">
+
+            <button class="fechar-modal" id="fecharFoto">
+                ×
+            </button>
+
+            <img id="imagemModal" src="" alt="">
+
+            <h3 id="tituloModal"></h3>
+
+            <p id="textoModal"></p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
