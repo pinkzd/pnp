@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pink &amp; Punk · Ubi amor, ibi domus.</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BVX8hKJm.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DSkq5cva.css">
+</head>
+<body>
+<canvas aria-label="Ilha de Pink & Punk"></canvas>
+<header><i>♥</i><div>Pink &amp; Punk<small>Ubi amor, ibi domus.</small></div></header>
+<nav><button id="north" aria-label="Orientar câmera ao norte"><span>➤</span></button><button id="pause" aria-label="Pausar">Ⅱ</button></nav>
+<footer><b>W A S D</b> Caminhar　 <b>Shift</b> Correr　 <b>Arrastar</b> Câmera　 <b>E</b> Interagir</footer>
+<div id="markers"></div>
+<dialog id="visit" aria-labelledby="guest">
+  <div class="conversation">
+    <svg viewBox="0 0 64 64" aria-hidden="true"></svg>
+    <div><h2 id="guest"></h2><div id="speech" aria-live="polite"></div></div>
+    <button id="leave" aria-label="Voltar à exploração" autofocus>×</button>
+  </div>
+  <div id="choices"></div>
+</dialog>
+<button id="action" hidden><kbd>E</kbd> <strong></strong></button>
+<dialog id="panel" aria-labelledby="title">
+  <div id="badge" aria-hidden="true"></div>
+  <small id="place"></small>
+  <h1 id="title"></h1>
+  <div id="detail"></div>
+  <button id="next" hidden>Próxima página</button>
+  <button id="closePanel" autofocus>Voltar à ilha</button>
+</dialog>
+<div id="stick"><div></div></div><button id="run" aria-pressed="false">Correr</button>
+<dialog id="pausePanel"><i>♥</i><h1>Uma pausa</h1><p>WASD ou setas para caminhar.<br>Segure Shift para correr.<br>Arraste para girar a câmera.<br>Use E ou clique no objeto com uma estrela.</p><p class="mobile">Use o círculo para caminhar.<br>Toque em Correr para alternar o ritmo.<br>Arraste o cenário para girar a câmera.<br>Toque na estrela ou no botão de ação.</p><button id="resume">Continuar</button></dialog>
+<output id="loading"><div id="candles"><div></div><div></div></div><strong>PINK &amp; PUNK</strong><em>Ubi amor, ibi domus.</em><progress max="5" value="0"></progress><div>Preparando a ilha…</div></output>
+<dialog id="login" aria-labelledby="login-title">
+  <i>♥</i>
+  <h1 id="login-title">Pink &amp; Punk</h1>
+  <small>Ubi amor, ibi domus.</small>
+  <form id="signin">
+    <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+    <label>Senha<input type="password" name="password" autocomplete="current-password" required></label>
+    <button type="submit">Entrar na ilha</button>
+  </form>
+  <div role="status" id="auth-message"></div>
+</dialog>
+</body></html>
