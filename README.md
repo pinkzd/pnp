@@ -24,3 +24,7 @@ Os botões fazem alterações reais. Um toque no fundo pode abrir o app nativo. 
 ## Validação pendente
 
 Compilar e assinar no Xcode, verificar login, sessão compartilhada, renovação, ações e atualização em iPhone físico. Nenhuma mudança de esquema é necessária.
+
+## Compilação na nuvem
+
+A branch codex/ios-widgets usa o GitHub Actions para gerar um IPA sem assinatura de distribuição. A assinatura ad hoc conserva o grupo da extensão para a assinatura no aparelho. Na instalação pelo AltStore Classic, mantenha as extensões. Quando o AltStore informa o grupo compartilhado, o app guarda a sessão no grupo protegido pelo bloqueio do iOS e excluído do backup. A assinatura precisa permitir esse grupo. Valide no aparelho antes de substituir os widgets atuais.

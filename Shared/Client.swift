@@ -6,6 +6,14 @@ typealias JSON = [String: Any]
 enum Issue: Error { case login, unavailable, rejected }
 
 enum Vault {
+    // AltStore replaces the team prefix and reports provisioned groups in both bundles.
+    static func sharedFile(_ item: String) throws -> URL? {
+        guard let groups = Bundle.main.infoDictionary?["ALTAppGroups"] as? [String] else { return nil }
+        guard let group = groups.first(where: { $0.contains("group.com.pinkzd.PinkPunkHome") }),
+              let directory = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
+        else { throw Issue.unavailable }
+        return directory.appendingPathComponent("pp-" + item + ".json")
+    }
     static func query(_ item: String) throws -> JSON {
         guard let group = Bundle.main.object(forInfoDictionaryKey: "SharedGroup") as? String,
               !group.contains("$") else { throw Issue.unavailable }
@@ -14,6 +22,11 @@ enum Vault {
                 kSecAttrAccount as String: item, kSecAttrAccessGroup as String: group]
     }
     static func read(_ item: String) -> JSON? {
+        do {
+            if let file = try sharedFile(item) {
+                return try JSONSerialization.jsonObject(with: Data(contentsOf:file)) as? JSON
+            }
+        } catch { return nil }
         guard var q = try? query(item) else { return nil }
         q[kSecReturnData as String] = true
         var value: CFTypeRef?
@@ -22,6 +35,17 @@ enum Vault {
         return (try? JSONSerialization.jsonObject(with: data)) as? JSON
     }
     static func save(_ item: String, _ data: JSON?) throws {
+        if var file = try sharedFile(item) {
+            guard let data else {
+                if FileManager.default.fileExists(atPath:file.path) { try FileManager.default.removeItem(at:file) }
+                return
+            }
+            try JSONSerialization.data(withJSONObject:data).write(to:file,options:[.atomic,.completeFileProtection])
+            var flags = URLResourceValues()
+            flags.isExcludedFromBackup = true
+            try file.setResourceValues(flags)
+            return
+        }
         var q = try query(item)
         guard let data else {
             let result = SecItemDelete(q as CFDictionary)

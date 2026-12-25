@@ -7,7 +7,7 @@ permissions:
 jobs:
   ios:
     if: github.event.repository.private == false
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +24,14 @@ jobs:
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/PinkPunk.app Payload/
           test -f Payload/PinkPunk.app/PlugIns/PinkWidgets.appex/PinkWidgets
+          # Preserve the widget group for re-signing. No Apple certificate or account is used here.
+          plutil -create xml1 group.plist
+          /usr/libexec/PlistBuddy -c 'Add :com.apple.security.application-groups array' group.plist
+          /usr/libexec/PlistBuddy -c 'Add :com.apple.security.application-groups:0 string group.com.pinkzd.PinkPunkHome' group.plist
+          for bundle in Payload/PinkPunk.app/PlugIns/PinkWidgets.appex Payload/PinkPunk.app; do
+            codesign --force --sign - --entitlements group.plist "$bundle"
+            codesign --verify "$bundle"
+          done
           ditto -c -k --keepParent Payload PinkPunk-unsigned.ipa
           unzip -tq PinkPunk-unsigned.ipa
       - uses: actions/upload-artifact@v4
@@ -32,3 +40,4 @@ jobs:
           path: PinkPunk-unsigned.ipa
           retention-days: 7
           if-no-files-found: error
+
