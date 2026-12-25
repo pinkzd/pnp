@@ -178,8 +178,10 @@ struct Card: View {
     }
 }
 
-struct PinkWidget: Widget {
-    let family: Family
+protocol PinkWidget: Widget {
+    var family: Family { get }
+}
+extension PinkWidget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind:"pink." + String(describing:family),provider:Provider(family:family)) { Card(item:$0) }
             .configurationDisplayName(Text(family.rawValue))
@@ -187,10 +189,13 @@ struct PinkWidget: Widget {
             .supportedFamilies([.systemMedium])
     }
 }
+struct LoveWidget: PinkWidget { let family = Family.love }
+struct PetWidget: PinkWidget { let family = Family.pet }
+struct InboxWidget: PinkWidget { let family = Family.inbox }
 @main struct PinkBundle: WidgetBundle {
     var body: some Widget {
-        PinkWidget(family:.love)
-        PinkWidget(family:.pet)
-        PinkWidget(family:.inbox)
+        LoveWidget()
+        PetWidget()
+        InboxWidget()
     }
 }
